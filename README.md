@@ -1,59 +1,56 @@
-# FitPlan
+# Fit Plan
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+Personal training-plan tracker: weekly calendar, routine reference (A/B/C + home
+substitution + daily postural work), a progression guide, weight/measurement/lift
+logging with charts, and a rest timer. Angular 21 (standalone, zoneless, signals),
+structured with domain/application/infrastructure/presentation layers, deployed on
+Firebase Hosting.
+
+Live: https://fit-plan-ogarthur.web.app
+
+## Architecture
+
+- `src/app/domain` — training-plan entities, value objects, pure domain logic
+  (compliance/streak calculations), and static plan/routine data. No framework or
+  storage dependencies.
+- `src/app/application` — `TrainingPlanStore`, a signals-based store that
+  orchestrates use cases (toggle a day, log a weight, export/import) against the
+  domain model and persists through the repository port.
+- `src/app/infrastructure` — adapters implementing domain ports: localStorage
+  repository, Chart.js wrapper, theme (DOM) service.
+- `src/app/presentation` — routed pages (`/semana`, `/rutina`, `/progresion`,
+  `/registro`, `/datos`) and shared UI components.
 
 ## Development server
 
-To start a local development server, run:
-
 ```bash
-ng serve
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
+Then open `http://localhost:4200/`.
 
 ## Building
 
-To build the project run:
-
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Output goes to `dist/fit-plan/browser`.
 
 ## Running unit tests
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
 ```bash
-ng test
+npm test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## Deploying to Firebase Hosting
 
 ```bash
-ng e2e
+npm run build
+firebase deploy --only hosting
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Firebase project: `fit-plan-ogarthur` (see `.firebaserc`). There is currently no
+CI/CD workflow wired up — deploys are manual. To add auto-deploy on push, run
+`firebase init hosting:github` (this creates a scoped service-account secret in
+the GitHub repo).
