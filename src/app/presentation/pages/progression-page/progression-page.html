@@ -1,0 +1,54 @@
+<div class="card">
+  <h2>Cómo progresar (doble progresión)</h2>
+  <p class="sub">
+    Primero repeticiones, luego peso. Deja siempre 1–3 repeticiones "en la recámara" (RIR 1–3).
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Situación</th>
+        <th>Qué hacer</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (rule of progressionRules; track rule.situation) {
+        <tr>
+          <td>{{ rule.situation }}</td>
+          <td>{{ rule.action }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Plan mes a mes</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Fase</th>
+        <th>Enfoque</th>
+        <th>Qué esperar</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (phase of monthlyPlan; track phase.phase) {
+        <tr>
+          <td>
+            <strong>{{ phase.phase }}</strong><br />
+            <span class="badge" [class.acc]="phase.badgeVariant === 'acc'" [class.good]="phase.badgeVariant === 'good'">{{
+              phase.badge
+            }}</span>
+          </td>
+          <td>{{ phase.focus }}</td>
+          <td>{{ phase.expected }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <div class="notice ok">
+    <strong>Regla de oro:</strong> la media semanal de peso debe subir ~0,25 kg/mes como máximo al
+    principio (~1–2 kg por trimestre) y la cintura mantenerse o bajar. Si la cintura sube más de 2
+    cm, recorta 150–200 kcal.
+  </div>
+</div>

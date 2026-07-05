@@ -1,0 +1,79 @@
+<div class="notice">
+  <strong>Antes de empezar:</strong> confirma con tu cirujano o fisioterapeuta que estos ejercicios
+  son aptos para tu operación concreta. Evita: peso muerto pesado desde el suelo, sentadilla
+  trasera pesada, "buenos días", crunch/sit-ups repetidos, giros rusos con carga, press militar de
+  pie pesado y cualquier ejercicio con dolor irradiado. Ante dolor que baja por la pierna,
+  hormigueo o pérdida de fuerza: para y consulta.
+</div>
+
+@for (day of routineDays; track day.id) {
+  <div class="card">
+    <h2>{{ day.title }} <span class="badge">{{ day.duration }}</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Ejercicio</th>
+          <th>Series × Reps</th>
+          <th>Descanso</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (ex of day.exercises; track ex.name) {
+          <tr>
+            <td>
+              {{ ex.name }}
+              @if (ex.why) {
+                <span class="why">{{ ex.why }}</span>
+              }
+            </td>
+            <td>{{ ex.setsReps }}</td>
+            <td>{{ ex.rest }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+<div class="card">
+  <h2>Rutina de casa (sustituye A/B/C) <span class="badge good">Solo tu material</span></h2>
+  <p class="sub">Mancuernas · barra W · bandas · barra de dominadas. Misma estructura, mismos rangos.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>En el gimnasio…</th>
+        <th>En casa</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (sub of homeRoutine; track sub.gym) {
+        <tr>
+          <td>{{ sub.gym }}</td>
+          <td>{{ sub.home }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Rutina postural diaria <span class="badge acc">10 min · todos los días</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Ejercicio</th>
+        <th>Dosis</th>
+        <th>Para qué</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of posturalRoutine; track p.name) {
+        <tr>
+          <td>{{ p.name }}</td>
+          <td>{{ p.dose }}</td>
+          <td>{{ p.purpose }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

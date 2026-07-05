@@ -1,0 +1,28 @@
+<div class="week">
+  @for (day of days(); track day.iso) {
+    <div class="day" [class.today]="day.isToday">
+      <div class="dletter">{{ day.letter }}</div>
+      <div class="ddate">{{ day.name }} {{ day.dateLabel }}</div>
+      @for (item of day.items; track item.id) {
+        @if (item.rest) {
+          <label class="rest">{{ item.label }}</label>
+        } @else {
+          <label [class.done]="item.checked">
+            <input
+              type="checkbox"
+              [checked]="item.checked"
+              (change)="onToggle(day.iso, item.id, $event)"
+            />
+            {{ item.label }}
+          </label>
+        }
+      }
+    </div>
+  }
+</div>
+
+<div class="bar-row">
+  <span class="badge acc">Semana</span>
+  <div class="bar"><div [style.width.%]="weekPercent()"></div></div>
+  <div class="pct">{{ strengthDoneCount() }}/3</div>
+</div>

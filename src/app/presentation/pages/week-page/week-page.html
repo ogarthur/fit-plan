@@ -1,0 +1,27 @@
+<div class="grid cols-4">
+  <fit-stat-card [value]="compliancePercent() + '%'" label="Cumplimiento del plan" variant="acc" />
+  <fit-stat-card [value]="strengthSessionsDone()" label="Sesiones de fuerza hechas" variant="good" />
+  <fit-stat-card [value]="currentStreak()" label="Racha (días activos)" />
+  <fit-stat-card [value]="currentWeightKg() ?? '—'" label="Peso actual (kg)" />
+</div>
+
+<div class="card">
+  <h2>Calendario semanal</h2>
+  <p class="sub">
+    3 sesiones de fuerza (L·X·V), postura 10 min a diario y actividad ligera el finde. Marca lo que
+    completes.
+  </p>
+  <div class="week-nav">
+    <button (click)="prevWeek()" aria-label="Semana anterior">←</button>
+    <div class="range">{{ weekRangeLabel() }}</div>
+    <button (click)="nextWeek()" aria-label="Semana siguiente">→</button>
+    <button class="btn" style="margin-left:auto" (click)="goToday()">Hoy</button>
+  </div>
+  <fit-week-grid [viewMonday]="viewMonday()" [done]="done()" (toggleItem)="onToggle($event)" />
+</div>
+
+<div class="card">
+  <h2>Cronómetro de descanso</h2>
+  <p class="sub">60–90 s en accesorios · 90–120 s en básicos. Suena al terminar.</p>
+  <fit-rest-timer />
+</div>

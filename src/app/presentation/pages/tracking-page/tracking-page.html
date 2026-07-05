@@ -1,0 +1,91 @@
+<div class="card">
+  <h2>Peso corporal</h2>
+  <p class="sub">Pésate 3–4 veces/semana en ayunas. Lo que importa es la tendencia, no el día a día.</p>
+  <div class="form-row">
+    <div class="field"><span>Fecha</span><input type="date" #wDate [value]="today" /></div>
+    <div class="field">
+      <span>Peso (kg)</span>
+      <input type="number" #wKg step="0.1" min="30" max="200" placeholder="70.0" />
+    </div>
+    <button class="btn primary" (click)="addWeight()">Guardar peso</button>
+  </div>
+  <div class="chart-box">
+    <fit-line-chart [labels]="weightLabels()" [series]="weightSeries()" [theme]="theme()" />
+  </div>
+  <div class="mini-list">
+    @for (w of weightListDesc(); track w.date) {
+      <div>
+        <span>{{ w.date }} — {{ w.kg }} kg</span>
+        <button (click)="removeWeight(w)">✕</button>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="card">
+  <h2>Medidas corporales</h2>
+  <p class="sub">
+    Cintura cada semana (en el ombligo, relajado). Pecho y brazo cada 4 semanas, siempre en frío.
+  </p>
+  <div class="form-row">
+    <div class="field"><span>Fecha</span><input type="date" #mDate [value]="today" /></div>
+    <div class="field"><span>Cintura (cm)</span><input type="number" #mWaist step="0.5" placeholder="82" /></div>
+    <div class="field"><span>Pecho (cm)</span><input type="number" #mChest step="0.5" placeholder="95" /></div>
+    <div class="field"><span>Brazo flex. (cm)</span><input type="number" #mArm step="0.5" placeholder="31" /></div>
+    <button class="btn primary" (click)="addMeasurement()">Guardar medidas</button>
+  </div>
+  <div class="chart-box">
+    <fit-line-chart [labels]="measureLabels()" [series]="measureSeries()" [theme]="theme()" />
+  </div>
+  <div class="mini-list">
+    @for (m of measureListDesc(); track m.date) {
+      <div>
+        <span>{{ m.date }} — cintura {{ m.waistCm ?? '–' }} · pecho {{ m.chestCm ?? '–' }} · brazo {{ m.armCm ?? '–' }}</span>
+        <button (click)="removeMeasurement(m)">✕</button>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="card">
+  <h2>Cargas levantadas</h2>
+  <p class="sub">
+    Apunta la mejor serie de cada ejercicio clave. Si el peso × reps sube con los meses, estás
+    creciendo.
+  </p>
+  <div class="form-row">
+    <div class="field"><span>Fecha</span><input type="date" #lDate [value]="today" /></div>
+    <div class="field">
+      <span>Ejercicio</span>
+      <select #lEx>
+        @for (ex of liftExercises; track ex) {
+          <option [value]="ex">{{ ex }}</option>
+        }
+      </select>
+    </div>
+    <div class="field"><span>Peso (kg)</span><input type="number" #lKg step="0.5" placeholder="20" /></div>
+    <div class="field"><span>Reps</span><input type="number" #lReps step="1" min="1" placeholder="10" /></div>
+    <button class="btn primary" (click)="addLift()">Guardar serie</button>
+  </div>
+  <div class="form-row">
+    <div class="field">
+      <span>Ver gráfica de</span>
+      <select [value]="liftFilter()" (change)="setLiftFilter($any($event.target).value)">
+        @for (ex of liftExercises; track ex) {
+          <option [value]="ex">{{ ex }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  <div class="chart-box">
+    <fit-line-chart [labels]="liftLabels()" [series]="liftSeries()" [theme]="theme()" />
+  </div>
+  <div class="mini-list">
+    @for (l of liftListDesc(); track l.date + l.exercise + l.kg + l.reps) {
+      <div>
+        <span>{{ l.date }} — {{ l.exercise }}: {{ l.kg }} kg × {{ l.reps }}</span>
+        <button (click)="removeLift(l)">✕</button>
+      </div>
+    }
+  </div>
+</div>

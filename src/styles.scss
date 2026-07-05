@@ -1,1 +1,267 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   TOKENS (dark by default + light mode)
+   ========================================================================== */
+:root {
+  --bg: #12151a;
+  --surface: #1b2027;
+  --surface-2: #232a33;
+  --line: #2a313b;
+  --ink: #edeff2;
+  --muted: #8a94a3;
+  --accent: #f2a93b;
+  --accent-ink: #1b1405;
+  --good: #3fb8af;
+  --bad: #e0655f;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='light'] {
+  --bg: #f4f2ec;
+  --surface: #ffffff;
+  --surface-2: #eef0ee;
+  --line: #dcdcd4;
+  --ink: #20242b;
+  --muted: #5c6672;
+  --accent: #d68f1e;
+  --accent-ink: #fff;
+  --good: #1f8f87;
+  --bad: #c44e48;
+  --shadow: 0 4px 16px rgba(30, 30, 20, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+h1, h2, h3, .disp {
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.55rem;
+  margin-bottom: 0.35rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  color: var(--accent);
+  margin: 1.1rem 0 0.4rem;
+}
+
+p.sub {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 1rem;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input, select {
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+}
+
+input:focus, select:focus, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   SHARED COMPONENTS
+   ========================================================================== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  margin: 1rem 0;
+  box-shadow: var(--shadow);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid.cols-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid.cols-4 {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 0.4rem 0 1rem;
+}
+
+th {
+  text-align: left;
+  font-family: 'Barlow Condensed';
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-bottom: 2px solid var(--line);
+  padding: 0.45rem 0.5rem;
+}
+
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem;
+  vertical-align: top;
+}
+
+tr:nth-child(even) td {
+  background: var(--surface-2);
+}
+
+td .why {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.badge.acc {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.badge.good {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.notice {
+  border-left: 4px solid var(--bad);
+  background: var(--surface);
+  padding: 0.8rem 1rem;
+  border-radius: 0 10px 10px 0;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.notice.ok {
+  border-left-color: var(--good);
+}
+
+.btn, .timer-btns button {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 0.55rem 0.95rem;
+  font-family: 'Barlow Condensed';
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn.primary, .timer-btns button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn.danger {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.form-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin: 0.5rem 0 1rem;
+}
+
+.form-row .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.form-row .field span {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.chart-box {
+  position: relative;
+  height: 260px;
+  margin-top: 0.6rem;
+}
+
+.mini-list {
+  max-height: 180px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.mini-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.28rem 0.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.mini-list button {
+  background: none;
+  border: none;
+  color: var(--bad);
+  font-size: 0.9rem;
+}

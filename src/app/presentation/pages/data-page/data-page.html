@@ -1,0 +1,20 @@
+<div class="card">
+  <h2>Copia de seguridad</h2>
+  <p class="sub">
+    Tus datos se guardan en este navegador. Exporta un JSON de vez en cuando para no perder el
+    progreso o para cambiar de dispositivo.
+  </p>
+  <div class="timer-btns">
+    <button class="btn primary" (click)="exportJson()">⬇ Exportar JSON</button>
+    <button class="btn" (click)="triggerImport()">⬆ Importar JSON</button>
+    <input type="file" #importFile accept="application/json" hidden (change)="onImportFile($event)" />
+    <button class="btn danger" (click)="resetAll()">🗑 Borrar todo</button>
+  </div>
+  <p class="sub" style="margin-top:.8rem">
+    @if (canPersist) {
+      Guardado automático activado en este navegador.
+    } @else {
+      ⚠ Este entorno no permite guardado automático: usa Exportar JSON al terminar cada sesión.
+    }
+  </p>
+</div>

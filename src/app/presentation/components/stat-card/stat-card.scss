@@ -1,0 +1,28 @@
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+}
+
+.num {
+  font-family: 'Barlow Condensed';
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.lbl {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stat.acc .num {
+  color: var(--accent);
+}
+
+.stat.good .num {
+  color: var(--good);
+}

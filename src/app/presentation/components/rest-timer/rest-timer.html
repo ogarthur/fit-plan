@@ -1,0 +1,32 @@
+<div class="timer-wrap">
+  <div class="dial">
+    <svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true">
+      <circle cx="85" cy="85" r="74" fill="none" stroke="var(--surface-2)" stroke-width="10" />
+      <circle
+        cx="85"
+        cy="85"
+        r="74"
+        fill="none"
+        stroke="var(--good)"
+        stroke-width="10"
+        stroke-linecap="round"
+        stroke-dasharray="464.9"
+        [style.stroke-dashoffset]="dashOffset()"
+      />
+    </svg>
+    <div class="time">{{ display() }}</div>
+  </div>
+  <div>
+    <div class="timer-btns" style="margin-bottom:.6rem">
+      <button (click)="setDuration(60)">60 s</button>
+      <button (click)="setDuration(90)">90 s</button>
+      <button (click)="setDuration(120)">120 s</button>
+      <button (click)="setDuration(180)">180 s</button>
+    </div>
+    <div class="timer-btns">
+      <button class="primary" (click)="start()">▶ Iniciar</button>
+      <button (click)="pause()">⏸ Pausa</button>
+      <button (click)="reset()">↺ Reiniciar</button>
+    </div>
+  </div>
+</div>

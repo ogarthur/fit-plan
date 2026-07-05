@@ -1,0 +1,104 @@
+.week {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.7rem;
+}
+
+.day {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.7rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-height: 150px;
+}
+
+.day.today {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.dletter {
+  font-family: 'Barlow Condensed';
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.day.today .dletter {
+  color: var(--accent);
+}
+
+.ddate {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: -4px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.83rem;
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 0.32rem 0.45rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+label.done {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+label.rest {
+  color: var(--muted);
+  background: transparent;
+  cursor: default;
+  font-style: italic;
+}
+
+input[type='checkbox'] {
+  accent-color: var(--good);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.bar {
+  background: var(--surface-2);
+  border-radius: 999px;
+  height: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.bar > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--good));
+  width: 0%;
+  transition: width 0.4s ease;
+  border-radius: 999px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.6rem 0;
+}
+
+.bar-row .bar {
+  flex: 1;
+}
+
+.bar-row .pct {
+  font-family: 'Barlow Condensed';
+  font-weight: 700;
+  min-width: 52px;
+  text-align: right;
+}

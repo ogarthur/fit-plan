@@ -1,0 +1,21 @@
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.week-nav button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 0.3rem 0.7rem;
+  font-size: 1rem;
+}
+
+.range {
+  font-family: 'Barlow Condensed';
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
